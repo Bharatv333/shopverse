@@ -14,26 +14,32 @@
   color: var(--text);
   background: var(--bg);
 }
+
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
 }
+
 a {
   color: var(--brand);
   text-decoration: none;
 }
+
 h1,
 h2,
 h3 {
   margin: 0.6em 0 0.4em;
 }
+
 main {
   max-width: 1100px;
   margin: 0 auto;
   padding: 16px;
 }
+
 img {
   max-width: 100%;
   height: auto;
@@ -41,6 +47,7 @@ img {
   border-radius: 8px;
   background: var(--line);
 }
+
 button {
   font: inherit;
   cursor: pointer;
@@ -49,16 +56,19 @@ button {
   border-radius: 6px;
   padding: 6px 12px;
 }
+
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
 button.link {
   border: none;
   background: none;
   color: var(--brand);
   padding: 0;
 }
+
 .btn {
   display: inline-block;
   background: var(--brand);
@@ -67,12 +77,15 @@ button.link {
   border-radius: 6px;
   padding: 10px 18px;
 }
+
 .muted {
   color: var(--muted);
 }
+
 .error {
   color: #b91c1c;
 }
+
 .ok {
   color: #047857;
 }
@@ -89,10 +102,12 @@ button.link {
   top: 0;
   z-index: 1;
 }
+
 .logo {
   font-weight: 700;
   font-size: 1.3rem;
 }
+
 .search {
   flex: 1;
   max-width: 420px;
@@ -101,15 +116,18 @@ button.link {
   border-radius: 6px;
   font: inherit;
 }
+
 .topbar nav {
   display: flex;
   gap: 16px;
   margin-left: auto;
 }
+
 .topbar nav a.active {
   font-weight: 600;
   text-decoration: underline;
 }
+
 .badge {
   background: var(--brand);
   color: white;
@@ -127,11 +145,13 @@ button.link {
   padding: 32px;
   margin-bottom: 16px;
 }
+
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .chip {
   background: white;
   border: 1px solid var(--line);
@@ -146,9 +166,11 @@ button.link {
   gap: 16px;
   transition: opacity 0.2s;
 }
+
 .grid.loading {
   opacity: 0.5;
 }
+
 .card {
   background: white;
   border: 1px solid var(--line);
@@ -158,19 +180,24 @@ button.link {
   flex-direction: column;
   gap: 4px;
 }
+
 .card h3 {
   font-size: 1rem;
   color: var(--text);
 }
+
 .card p {
   margin: 0;
 }
+
 .card button {
   margin-top: auto;
 }
+
 .price {
   font-weight: 600;
 }
+
 .price.big {
   font-size: 1.6rem;
 }
@@ -181,9 +208,11 @@ button.link {
   grid-template-columns: 220px 1fr;
   gap: 24px;
 }
+
 .filters h3 {
   font-size: 0.95rem;
 }
+
 .facets {
   list-style: none;
   padding: 0;
@@ -191,26 +220,31 @@ button.link {
   display: grid;
   gap: 6px;
 }
+
 .facets a.active {
   font-weight: 700;
 }
+
 .price-form {
   display: flex;
   gap: 6px;
   margin-bottom: 8px;
 }
+
 .price-form input {
   width: 70px;
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 6px;
 }
+
 .list-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
+
 .pager {
   display: flex;
   justify-content: center;
@@ -226,27 +260,33 @@ button.link {
   gap: 32px;
   margin-top: 12px;
 }
+
 .thumbs {
   display: flex;
   gap: 8px;
   margin-top: 8px;
 }
+
 .thumbs button {
   padding: 2px;
 }
+
 .thumbs button.active {
   border-color: var(--brand);
 }
+
 .buy {
   display: flex;
   gap: 12px;
   align-items: center;
 }
+
 .stepper {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
+
 .stepper output {
   min-width: 2ch;
   text-align: center;
@@ -258,17 +298,20 @@ table.cart {
   border-collapse: collapse;
   background: white;
 }
+
 table.cart th,
 table.cart td {
   text-align: left;
   padding: 10px;
   border-bottom: 1px solid var(--line);
 }
+
 .cart-product {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .cart-total {
   display: flex;
   justify-content: flex-end;
@@ -278,10 +321,12 @@ table.cart td {
 }
 
 @media (max-width: 700px) {
+
   .list-layout,
   .detail {
     grid-template-columns: 1fr;
   }
+
   .topbar {
     flex-wrap: wrap;
     padding: 12px 16px;
@@ -321,4 +366,16 @@ table.cart td {
 
 .suggestions a:hover {
   background: var(--bg);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.2);
 }

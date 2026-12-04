@@ -1,5 +1,5 @@
-import { Component, computed, effect, inject, input, linkedSignal, numberAttribute, RESPONSE_INIT, untracked } from '@angular/core';
-import { CurrencyPipe, DecimalPipe, NgOptimizedImage } from '@angular/common';
+import { Component, computed, effect, inject, input, linkedSignal, numberAttribute, PLATFORM_ID, RESPONSE_INIT, untracked } from '@angular/core';
+import { CurrencyPipe, DecimalPipe, isPlatformBrowser, NgOptimizedImage } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { ProductDetails } from '../api';
@@ -10,6 +10,9 @@ import { RelatedProducts } from '../shared/related-products';
 import { QtyStepper } from '../shared/qty-stepper';
 import { RecentlyViewedStore } from '../shared/recently-viewed.store';
 import { Meta, Title } from '@angular/platform-browser';
+import { interval } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ToastService } from '../shared/toast';
 
 @Component({
   selector: 'app-product-detail',
@@ -83,7 +86,12 @@ export class ProductDetail {
   protected readonly qty = linkedSignal({ source: this.id, computation: () => 1 });  // back to 1 on a new product
   protected readonly added = linkedSignal({ source: this.id, computation: () => false }); // hide the message on a new product
   
+  private readonly toast = inject(ToastService);
   constructor() {
+    if (isPlatformBrowser(inject(PLATFORM_ID))) {
+     interval(1000).pipe(takeUntilDestroyed())      // stop when this component is destroyed
+     .subscribe(n => console.log(`watching product ${this.id()}: ${n}`));
+   }
     const title = inject(Title);
     const meta = inject(Meta);
     const response = inject(RESPONSE_INIT, { optional: true });   // the HTTP response: only exists on the server
@@ -109,5 +117,6 @@ export class ProductDetail {
   addToCart(p: ProductDetails) {
     this.cart.add(p, this.qty());
     this.added.set(true);
+    this.toast.show(`${p.name} added to cart`);
   }
 }
