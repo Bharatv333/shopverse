@@ -1,0 +1,9 @@
+/* TypeScript settings for the Playwright files (they run in Node, not in the browser). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["playwright.config.ts", "e2e/**/*.ts"]
+}

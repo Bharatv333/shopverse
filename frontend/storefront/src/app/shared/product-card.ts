@@ -1,4 +1,4 @@
-import { CurrencyPipe } from "@angular/common";
+import { CurrencyPipe, NgOptimizedImage } from "@angular/common";
 import { Component, input, output } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { ProductSummary } from "../api";
@@ -6,12 +6,12 @@ import { imageFor } from "./images";
 
 @Component({
     selector: 'app-product-card',
-    imports: [RouterLink, CurrencyPipe],
+    imports: [RouterLink, CurrencyPipe, NgOptimizedImage],
     template: `
         @let p = product();
         <article class="card">
             <a [routerLink]="['/products', p.id]">
-                <img [src]="image(p)" [alt]="p.name" width="300" height="200" loading="lazy"/>
+                <img [ngSrc]="image(p)" [alt]="p.name" width="300" height="200" loading="lazy"/>
                 <h3>{{p.name}}</h3>
             </a>
             <p class="muted">{{p.categoryName}} @if (p.brand) { · {{p.brand}} }</p>

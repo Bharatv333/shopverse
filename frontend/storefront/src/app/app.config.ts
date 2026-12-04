@@ -4,12 +4,14 @@ import { routes } from './app.routes';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideApi } from './api';
 import { API_URL } from './api-url';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding()),   // route params AND query params arrive as component inputs
+    provideRouter(routes, withComponentInputBinding()), // route params AND query params arrive as component inputs
     provideHttpClient(withFetch()),
-    provideApi(API_URL)                                   // base URL for the generated services 
-  ]
+    provideApi(API_URL),      // base URL for the generated services
+    provideClientHydration(withEventReplay()),       // reuse the server's HTML; replay clicks made before the JS loaded
+  ],
 };

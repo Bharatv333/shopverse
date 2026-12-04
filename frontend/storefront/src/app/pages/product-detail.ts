@@ -1,5 +1,5 @@
-import { Component, computed, effect, inject, input, linkedSignal, numberAttribute, untracked } from '@angular/core';
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
+import { Component, computed, effect, inject, input, linkedSignal, numberAttribute, RESPONSE_INIT, untracked } from '@angular/core';
+import { CurrencyPipe, DecimalPipe, NgOptimizedImage } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { ProductDetails } from '../api';
@@ -9,17 +9,18 @@ import { imageFor } from '../shared/images';
 import { RelatedProducts } from '../shared/related-products';
 import { QtyStepper } from '../shared/qty-stepper';
 import { RecentlyViewedStore } from '../shared/recently-viewed.store';
+import { Meta, Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [CurrencyPipe, DecimalPipe, RouterLink, QtyStepper, RelatedProducts],
+  imports: [CurrencyPipe, DecimalPipe, RouterLink, QtyStepper, RelatedProducts, NgOptimizedImage],
   template: `
     @if (product.hasValue()) {
       @let p = product.value();
       <a routerLink="/products" [queryParams]="{ category: p.categoryId }" class="muted">← {{ p.categoryName }}</a>
       <div class="detail">
         <div class="gallery">
-          <img [src]="selectedImage()" [alt]="p.name" width="600" height="400" />
+          <img [ngSrc]="selectedImage()" [alt]="p.name" width="600" height="400" priority/>
           @if (images().length > 1) {
             <div class="thumbs">
               @for (img of images(); track img) {
@@ -44,9 +45,11 @@ import { RecentlyViewedStore } from '../shared/recently-viewed.store';
       </div>
 
       <h2>More in {{ p.categoryName }}</h2>
-      <!-- @defer: RelatedProducts' code and its HTTP call wait until the user scrolls near it -->
-      @defer (on viewport) {
-        <app-related-products [categoryId]="p.categoryId" [excludeId]="p.id" />
+    <!-- on viewport: in the browser, load when scrolled to.
+     hydrate on viewport: on the SERVER, render it into the HTML anyway (Google sees the links),
+     then make it interactive in the browser only when it is scrolled into view. -->
+      @defer (on viewport; hydrate on viewport) {
+          <app-related-products [categoryId]="p.categoryId" [excludeId]="p.id" />
       } @placeholder {
         <p class="muted">Related products will load when you scroll here.</p>
       }
@@ -79,8 +82,20 @@ export class ProductDetail {
 
   protected readonly qty = linkedSignal({ source: this.id, computation: () => 1 });  // back to 1 on a new product
   protected readonly added = linkedSignal({ source: this.id, computation: () => false }); // hide the message on a new product
-
+  
   constructor() {
+    const title = inject(Title);
+    const meta = inject(Meta);
+    const response = inject(RESPONSE_INIT, { optional: true });   // the HTTP response: only exists on the server
+    effect(() => {
+      if (this.product.hasValue()) {
+        const p = this.product.value();
+        title.setTitle(`${p.name} | ShopVerse`);                  // the browser tab and Google's blue link
+        meta.updateTag({ name: 'description', content: p.description || `Buy ${p.name} online at ShopVerse.` });   // the grey text under it in Google
+      } else if (this.product.error() && response) {
+        response.status = 404;                                    // tell Google "this page does not exist"
+      }
+    });
     const recent = inject(RecentlyViewedStore);
     effect(() => {
       // untracked: track() READS recent.products(). Without untracked, this effect would also
