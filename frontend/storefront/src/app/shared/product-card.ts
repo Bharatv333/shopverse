@@ -11,7 +11,7 @@ import { imageFor } from "./images";
         @let p = product();
         <article class="card">
             <a [routerLink]="['/products', p.id]">
-                <img [ngSrc]="image(p)" [alt]="p.name" width="300" height="200" loading="lazy"/>
+                <img [ngSrc]="image(p)" [alt]="p.name" width="300" height="200"/>
                 <h3>{{p.name}}</h3>
             </a>
             <p class="muted">{{p.categoryName}} @if (p.brand) { · {{p.brand}} }</p>
