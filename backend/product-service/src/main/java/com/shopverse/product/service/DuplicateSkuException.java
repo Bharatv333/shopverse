@@ -1,6 +1,6 @@
 package com.shopverse.product.service;
 
-import com.shopverse.product.error.ConflictException;
+import com.shopverse.common.error.ConflictException;
 
 public class DuplicateSkuException extends ConflictException {
     public DuplicateSkuException(String sku){

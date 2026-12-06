@@ -1,6 +1,6 @@
 package com.shopverse.product.catalog;
 
-import com.shopverse.product.error.NotFoundException;
+import com.shopverse.common.error.NotFoundException;
 
 public class ProductNotFoundException extends NotFoundException {
     public ProductNotFoundException(Long id){

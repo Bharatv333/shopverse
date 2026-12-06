@@ -88,24 +88,6 @@ class ApiErrorsTest {
     }
 
     @Test
-    void reserveZeroGives400() throws Exception {
-        mvc.perform(post("/api/stock/1/reserve").contentType(MediaType.APPLICATION_JSON).content("""
-                {"quantity":0}
-                """))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors[0].field").value("quantity"));
-    }
-
-    @Test
-    void outOfStockGives409FromTheGlobalHandler() throws Exception {
-        mvc.perform(post("/api/stock/4/reserve").contentType(MediaType.APPLICATION_JSON).content("""
-                {"quantity":1}
-                """))
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.title").value("Conflict"));
-    }
-
-    @Test
     void openApiSpecIsPublished() throws Exception {
         mvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())

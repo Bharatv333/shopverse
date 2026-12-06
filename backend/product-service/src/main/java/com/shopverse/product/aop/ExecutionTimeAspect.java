@@ -12,9 +12,9 @@ import org.springframework.stereotype.Component;
 public class ExecutionTimeAspect {
     private static final Logger log = LoggerFactory.getLogger(ExecutionTimeAspect.class);
 
-    // Pointcut: every public method of every class in a ..service.. or ..inventory.. package
-    @Around("execution(public * com.shopverse.product.service..*(..)) || " +
-            "execution(public * com.shopverse.product.inventory.*Service.*(..))")
+    // Pointcut: every public method of every class in the ..service.. package
+    // (the inventory part moved to inventory-service in Lesson 11)
+    @Around("execution(public * com.shopverse.product.service..*(..))")
     public Object logTime(ProceedingJoinPoint joinPoint) throws Throwable{
         long start = System.nanoTime();
         try{

@@ -4,13 +4,51 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- The parent of ALL our services. It inherits Spring Boot's parent, so every module gets
+         the same Spring Boot version, the same Java version and the same plugin setup. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.1</version>
+        <relativePath/>
+    </parent>
+
     <groupId>com.shopverse</groupId>
     <artifactId>shopverse-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
+    <properties>
+        <java.version>21</java.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <springdoc.version>3.2.0</springdoc.version>
+    </properties>
+
+    <!-- Build order does not matter here: Maven works it out from the dependencies (common first). -->
     <modules>
+        <module>common</module>
         <module>product-service</module>
-        <!-- more services get added here in later lessons -->
+        <module>user-service</module>
+        <module>inventory-service</module>
+        <module>cart-service</module>
+        <module>order-service</module>
+        <module>payment-service</module>
+        <module>notification-service</module>
     </modules>
+
+    <!-- Versions in ONE place. A module that uses one of these writes no <version>. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.shopverse</groupId>
+                <artifactId>common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 </project>
