@@ -14,3 +14,4 @@ logging:
 shop:
   currency: INR
   active-pricing-rule: none    # change this, then POST /actuator/refresh. No restart.
+  announcement: Free delivery this week

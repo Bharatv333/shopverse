@@ -1,5 +1,7 @@
 package com.shopverse.product.inventory;
 
+import com.shopverse.common.web.RequestIdFilter;
+import org.slf4j.MDC;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +17,14 @@ public class InventoryClientConfig {
     @Bean
     @LoadBalanced
     RestClient.Builder loadBalancedRestClientBuilder() {
-        return RestClient.builder();
+        return RestClient.builder()
+                .requestInterceptor((request, body, execution) -> {
+                    String requestId = MDC.get("requestId");        // put there by RequestIdFilter for THIS request
+                    if (requestId != null) {
+                        request.getHeaders().set(RequestIdFilter.HEADER, requestId);   // pass it to the next service
+                    }
+                    return execution.execute(request, body);
+                });
     }
 
     // A normal builder for everyone else. Without @Primary, the Eureka client itself would pick up
