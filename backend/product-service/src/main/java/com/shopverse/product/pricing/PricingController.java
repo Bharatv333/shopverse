@@ -33,7 +33,7 @@ public class PricingController {
     @GetMapping("/pricing/products")
     public List<PriceView> prices(){
         return catalog.findAll().stream()
-                .map(p -> new PriceView(p.id(), p.name(), p.price(), pricingService.finalPrice(p), shopProperties.currency()))
+                .map(p -> new PriceView(p.id(), p.name(), p.price(), pricingService.finalPrice(p), shopProperties.getCurrency()))
                 .toList();
     }
 }

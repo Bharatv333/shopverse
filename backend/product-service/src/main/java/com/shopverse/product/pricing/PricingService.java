@@ -27,13 +27,13 @@ public class PricingService {
 
     @PostConstruct
     void logSetup(){
-        log.info("Pricing rules found: {} | active rules: {}", rules.keySet(), shopProperties.activePricingRule());
+        log.info("Pricing rules found: {} | active rules: {}", rules.keySet(), shopProperties.getActivePricingRule());
     }
 
     public PricingRule activeRule(){
-        PricingRule rule = rules.get(shopProperties.activePricingRule());
+        PricingRule rule = rules.get(shopProperties.getActivePricingRule());
         if(rule == null){
-            throw new IllegalStateException("Unknown pricing rule: " + shopProperties.activePricingRule()
+            throw new IllegalStateException("Unknown pricing rule: " + shopProperties.getActivePricingRule()
                     + ". Available: " + rules.keySet());
         }
         return rule;

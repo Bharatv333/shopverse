@@ -4,32 +4,22 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html    # open http://localhost:8081/swagger-ui.html
 
-logging:
-  pattern:
-    correlation: "[%X{requestId:-}] "    # %X{requestId} = read from MDC, :- = print nothing if empty
-  level:
-    com.shopverse: DEBUG    # our own code: show debug logs too
-
 server:
   port: 8081
 
 spring:
   application:
-    name: product-service
-  datasource:
-    url: jdbc:mysql://localhost:3307/product_db
-    username: shop
-    password: ${DB_PASSWORD:shop}
+    name: product-service      # the config server and Eureka both know us by this name
+  config:
+    import: optional:configserver:http://localhost:8888   # ask the config server for the rest
   flyway:
     clean-disabled: true
   jpa:
     open-in-view: false        # no lazy loading after the service method ends
     hibernate:
       ddl-auto: validate       # Flyway creates tables; Hibernate only checks they match
-    show-sql: true             # print every SQL statement (learning only)
     properties:
       hibernate:
-        format_sql: true
         default_batch_fetch_size: 20
   mvc:
     apiversion:
@@ -41,17 +31,15 @@ spring:
       pageable:
         max-page-size: 100     # nobody can ask for 1,000,000 rows
 
-
-
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,beans,env,mappings   # extra endpoints for learning only
+        include: health,info,beans,env,mappings,refresh   # extra endpoints for learning only; refresh = reload config
   endpoint:
     health:
       show-details: always
 
-shop:
+shop:                          # safe defaults; the config server overrides them
   currency: INR
   active-pricing-rule: none

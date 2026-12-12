@@ -1,0 +1,14 @@
+server:
+  port: 8888            # the usual port for a config server
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native      # "native" = read files from a folder. The other common choice is a Git repo (see the lesson).
+  cloud:
+    config:
+      server:
+        native:
+          # The config-repo folder, found whether you start from backend/ or from backend/config-server/.
+          search-locations: file:./config-repo/, file:../config-repo/

@@ -1,0 +1,15 @@
+# Shared by EVERY service. A service-specific file (product-service.yml, ...) wins over this one.
+
+spring:
+  datasource:
+    username: shop
+    password: ${DB_PASSWORD:shop}   # the real password comes from an environment variable, never from Git
+
+logging:
+  pattern:
+    correlation: "[%X{requestId:-}] "   # the id from common's RequestIdFilter
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/   # where the registry lives

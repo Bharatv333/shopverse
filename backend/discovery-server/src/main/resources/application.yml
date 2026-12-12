@@ -1,0 +1,11 @@
+server:
+  port: 8761            # the usual port for Eureka
+
+spring:
+  application:
+    name: discovery-server
+
+eureka:
+  client:
+    register-with-eureka: false   # the registry doesn't list itself
+    fetch-registry: false         # ...and doesn't need a copy of the list

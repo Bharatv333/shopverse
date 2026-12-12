@@ -18,7 +18,10 @@ public class PricingServiceTest {
                 "none", new NoDiscount(),
                 "festival", new FestivalSale(),
                 "clearance", new ClearanceSale());
-        return new PricingService(rules, new ShopProperties("INR", activeRule));
+        ShopProperties props = new ShopProperties();
+        props.setCurrency("INR");
+        props.setActivePricingRule(activeRule);
+        return new PricingService(rules, props);
     }
 
     @Test

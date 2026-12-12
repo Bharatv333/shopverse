@@ -4,20 +4,14 @@ server:
 spring:
   application:
     name: order-service
-  datasource:
-    url: jdbc:mysql://localhost:3307/order_db
-    username: shop
-    password: ${DB_PASSWORD:shop}
+  config:
+    import: optional:configserver:http://localhost:8888   # ask the config server for the rest
   flyway:
     clean-disabled: true
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-
-logging:
-  pattern:
-    correlation: "[%X{requestId:-}] "
 
 management:
   endpoints:

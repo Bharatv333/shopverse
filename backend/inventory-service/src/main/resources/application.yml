@@ -3,21 +3,15 @@ server:
 
 spring:
   application:
-    name: inventory-service
-  datasource:
-    url: jdbc:mysql://localhost:3307/inventory_db     # its OWN database. Never product_db.
-    username: shop
-    password: ${DB_PASSWORD:shop}
+    name: inventory-service      # the config server and Eureka both know us by this name
+  config:
+    import: optional:configserver:http://localhost:8888   # ask the config server for the rest
   flyway:
     clean-disabled: true
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-
-logging:
-  pattern:
-    correlation: "[%X{requestId:-}] "     # the id from common's RequestIdFilter
 
 management:
   endpoints:

@@ -22,11 +22,14 @@
         <java.version>21</java.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <springdoc.version>3.2.0</springdoc.version>
+        <spring-cloud.version>2025.1.5</spring-cloud.version>   <!-- Oakwood: the train that matches Spring Boot 4.0 and 4.1 -->
     </properties>
 
     <!-- Build order does not matter here: Maven works it out from the dependencies (common first). -->
     <modules>
         <module>common</module>
+        <module>config-server</module>
+        <module>discovery-server</module>
         <module>product-service</module>
         <module>user-service</module>
         <module>inventory-service</module>
@@ -39,6 +42,14 @@
     <!-- Versions in ONE place. A module that uses one of these writes no <version>. -->
     <dependencyManagement>
         <dependencies>
+            <!-- A BOM ("bill of materials"): one import gives us matching versions for ALL Spring Cloud jars. -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>com.shopverse</groupId>
                 <artifactId>common</artifactId>

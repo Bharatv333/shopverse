@@ -1,0 +1,9 @@
+# Only on the TEST classpath. Spring Boot reads classpath:/config/application.yml AFTER
+# classpath:/application.yml, so these lines win, but only when tests run.
+spring:
+  cloud:
+    config:
+      enabled: false    # tests don't need the config server (Testcontainers gives the database)
+eureka:
+  client:
+    enabled: false      # ...and must not register test apps in Eureka
