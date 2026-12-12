@@ -4,11 +4,14 @@ server:
 spring:
   application:
     name: config-server
-  profiles:
-    active: native      # "native" = read files from a folder. The other common choice is a Git repo (see the lesson).
+#  profiles:
+#    active: native      # "native" = read files from a folder. The other common choice is a Git repo (see the lesson).
   cloud:
     config:
       server:
+        git:
+          uri: https://github.com/your-org/shopverse-config
+          default-label: main
         native:
           # The config-repo folder, found whether you start from backend/ or from backend/config-server/.
           search-locations: file:./config-repo/, file:../config-repo/
