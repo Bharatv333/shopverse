@@ -28,6 +28,13 @@ spring:
             # the service ALSO sends X-Request-Id back (common's RequestIdFilter), so the caller would get it twice
             - DedupeResponseHeader=X-Request-Id, RETAIN_FIRST
           routes:
+            # ch3: a nicer outside URL, mapped onto inventory's real one
+            - id: product-stock
+              uri: lb://inventory-service
+              predicates:
+                - Path=/api/products/{id}/stock
+              filters:
+                - RewritePath=/api/products/(?<id>[^/]+)/stock, /api/stock/${id}
             - id: products
               uri: lb://product-service           # lb:// = ask Eureka, then share calls between instances
               predicates:
@@ -39,6 +46,13 @@ spring:
                     redis-rate-limiter.burstCapacity: 10   # the bucket holds at most 10
                     redis-rate-limiter.requestedTokens: 1  # each request costs 1 token
                     key-resolver: "#{@clientIpKeyResolver}"
+            # ch1: reserving stock is for order-service only, never for the browser
+            - id: block-reserve
+              uri: no://op          # "go nowhere": the request is never sent on
+              predicates:
+                - Path=/api/stock/*/reserve
+              filters:
+                - SetStatus=403
             - id: inventory
               uri: lb://inventory-service
               predicates:
