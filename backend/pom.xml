@@ -37,6 +37,7 @@
         <module>order-service</module>
         <module>payment-service</module>
         <module>notification-service</module>
+        <module>api-gateway</module>
     </modules>
 
     <!-- Versions in ONE place. A module that uses one of these writes no <version>. -->

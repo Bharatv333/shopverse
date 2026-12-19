@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // End-to-end tests: a real browser clicks through the real app.
-// The backend (product-service on 8081 + MySQL) must already be running.
+// The backend (product-service on 8080 + MySQL + gateway) must already be running.
 export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,

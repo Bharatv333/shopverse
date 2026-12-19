@@ -60,7 +60,7 @@ const PAGE_SIZE = 4;   // small on purpose: we only have 6 seed products, so you
         </div>
 
         @if (products.error()) {
-          <p class="error">Could not load products. Is the backend running on port 8081?
+          <p class="error">Could not load products. Is the backend running on port 8080?
             <button (click)="products.reload()">Try again</button></p>
         } @else if (products.hasValue()) {
           @let result = products.value();

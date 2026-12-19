@@ -131,20 +131,4 @@ class ProductControllerTest {
                 .andExpect(jsonPath("$[0].productCount").value(2));
     }
 
-    @Test
-    void corsAllowsAngularDevServer() throws Exception {
-        mvc.perform(options("/api/products")
-                        .header("Origin", "http://localhost:4200")
-                        .header("Access-Control-Request-Method", "DELETE"))
-                .andExpect(status().isOk())
-                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:4200"));
-    }
-
-    @Test
-    void corsBlocksOtherSites() throws Exception {
-        mvc.perform(options("/api/products")
-                        .header("Origin", "http://evil.example")
-                        .header("Access-Control-Request-Method", "DELETE"))
-                .andExpect(status().isForbidden());
-    }
 }

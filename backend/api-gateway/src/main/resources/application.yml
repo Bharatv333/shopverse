@@ -1,0 +1,70 @@
+server:
+  port: 8080                     # the ONLY port the browser talks to
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888   # Eureka address etc. come from config-repo
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 500ms           # if Redis is down, give up fast (default: wait 1 minute!)
+      connect-timeout: 500ms
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # CORS once, here, for every service behind the gateway
+          globalcors:
+            cors-configurations:
+              '[/api/**]':
+                allowed-origins: "http://localhost:4200,http://localhost:4000"
+                allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+                allowed-headers: "*"
+                exposed-headers: X-Request-Id
+          default-filters:          # filters for EVERY route
+            # the service ALSO sends X-Request-Id back (common's RequestIdFilter), so the caller would get it twice
+            - DedupeResponseHeader=X-Request-Id, RETAIN_FIRST
+          routes:
+            - id: products
+              uri: lb://product-service           # lb:// = ask Eureka, then share calls between instances
+              predicates:
+                - Path=/api/products/**,/api/categories/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 5    # 5 new tokens every second
+                    redis-rate-limiter.burstCapacity: 10   # the bucket holds at most 10
+                    redis-rate-limiter.requestedTokens: 1  # each request costs 1 token
+                    key-resolver: "#{@clientIpKeyResolver}"
+            - id: inventory
+              uri: lb://inventory-service
+              predicates:
+                - Path=/api/stock/**
+            - id: users
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**
+            - id: carts
+              uri: lb://cart-service
+              predicates:
+                - Path=/api/carts/**
+            - id: orders
+              uri: lb://order-service
+              predicates:
+                - Path=/api/orders/**
+            - id: payments
+              uri: lb://payment-service
+              predicates:
+                - Path=/api/payments/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway    # /actuator/gateway/routes lists every route (learning only)
+  endpoint:
+    gateway:
+      access: read-only

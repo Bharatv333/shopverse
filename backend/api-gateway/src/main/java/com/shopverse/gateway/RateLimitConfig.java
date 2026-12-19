@@ -1,0 +1,20 @@
+package com.shopverse.gateway;
+
+import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import reactor.core.publisher.Mono;
+
+@Configuration
+public class RateLimitConfig {
+
+    // "Whose bucket is this request taken from?" For now: the caller's IP address.
+    // In the JWT lessons this becomes the user id.
+    @Bean
+    KeyResolver clientIpKeyResolver() {
+        return exchange -> {
+            var address = exchange.getRequest().getRemoteAddress();
+            return Mono.just(address == null ? "unknown" : address.getAddress().getHostAddress());
+        };
+    }
+}

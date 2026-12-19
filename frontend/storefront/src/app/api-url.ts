@@ -1,2 +1,2 @@
-// One place for the backend address. (In Lesson 12 this becomes the API gateway.)
-export const API_URL = 'http://localhost:8081';
+// One place for the backend address. Since Lesson 13: the API gateway, the only door to the backend.
+export const API_URL = 'http://localhost:8080';
