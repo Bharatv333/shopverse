@@ -27,6 +27,9 @@ spring:
           default-filters:          # filters for EVERY route
             # the service ALSO sends X-Request-Id back (common's RequestIdFilter), so the caller would get it twice
             - DedupeResponseHeader=X-Request-Id, RETAIN_FIRST
+          httpclient:
+            connect-timeout: 1000        # ms: opening a connection to a service
+            response-timeout: 3s         # the whole answer must arrive within 3 s, or the caller gets 504
           routes:
             # ch3: a nicer outside URL, mapped onto inventory's real one
             - id: product-stock

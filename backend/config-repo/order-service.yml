@@ -1,3 +1,16 @@
 spring:
   datasource:
     url: jdbc:mysql://localhost:3307/order_db
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      inventory:
+        ignore-exceptions:                        # this list REPLACES the one in application.yml...
+          - com.shopverse.common.error.NotFoundException          # ...so repeat this one
+          - io.github.resilience4j.bulkhead.BulkheadFullException # busy is not broken
+  retry:
+    instances:
+      product:
+        enable-randomized-wait: true
+        randomized-wait-factor: 0.5      # each wait is the backoff value ± 50%
