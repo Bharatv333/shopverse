@@ -5,3 +5,6 @@ spring:
 logging:
   level:
     web: DEBUG     # log every request, so you can see WHICH instance answered
+
+chaos:
+  latency: 0s      # Lesson 14: set to 3s, then POST /actuator/refresh, to make inventory slow on purpose

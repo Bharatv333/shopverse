@@ -17,7 +17,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,circuitbreakers,circuitbreakerevents,retries,bulkheads   # watch the breakers
   endpoint:
     health:
       show-details: always
@@ -28,3 +28,50 @@ management:
 info:
   service: order-service
   owns: orders, order_items, order_status_history
+
+shop:
+  clients:
+    connect-timeout: 1s      # give up opening a connection after 1 second
+    read-timeout: 2s         # give up waiting for an answer after 2 seconds
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      product:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10                   # judge the last 10 calls...
+        minimum-number-of-calls: 5                # ...but only once there are at least 5
+        failure-rate-threshold: 50                # 50% failed -> OPEN
+        slow-call-duration-threshold: 1s          # a call slower than 1 s counts as "slow"
+        slow-call-rate-threshold: 50              # 50% slow -> OPEN too
+        wait-duration-in-open-state: 10s          # stay OPEN for 10 s, then try again (HALF_OPEN)
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+        ignore-exceptions:
+          - com.shopverse.common.error.NotFoundException   # a 404 is an answer, not a failure
+      inventory:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 1s
+        slow-call-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+        ignore-exceptions:
+          - com.shopverse.common.error.NotFoundException
+  retry:
+    instances:
+      product:
+        max-attempts: 3                           # 1 try + 2 retries
+        wait-duration: 200ms                      # wait 200 ms before the first retry...
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2         # ...then 400 ms before the second
+        retry-exceptions:                         # retry ONLY problems that might go away:
+          - org.springframework.web.client.ResourceAccessException    # timeout, connection refused
+          - org.springframework.web.client.HttpServerErrorException   # 5xx from product-service
+  bulkhead:
+    instances:
+      inventory:
+        max-concurrent-calls: 3                   # at most 3 calls to inventory at the same time
+        max-wait-duration: 0                      # a 4th call doesn't wait: it goes straight to the fallback

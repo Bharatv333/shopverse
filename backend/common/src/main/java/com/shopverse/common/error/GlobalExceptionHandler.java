@@ -40,6 +40,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.CONFLICT, "Conflict", e.getMessage());
     }
 
+    // A service we call is down, too slow, or its circuit breaker is open (Lesson 14)
+    @ExceptionHandler(ServiceUnavailableException.class)
+    public ProblemDetail unavailable(ServiceUnavailableException e){
+        return problem(HttpStatus.SERVICE_UNAVAILABLE, "Service unavailable", e.getMessage());
+    }
+
     // Two people saved the same row at once (@Version from Lesson 6)
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     public ProblemDetail editConflict(ObjectOptimisticLockingFailureException e){
