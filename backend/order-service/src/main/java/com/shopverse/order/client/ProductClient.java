@@ -17,7 +17,7 @@ public class ProductClient {
     private static final Logger log = LoggerFactory.getLogger(ProductClient.class);
 
     // Only the fields order-service needs from product's answer.
-    public record ProductInfo(Long id, String name, BigDecimal price, String currency){}
+    public record ProductInfo(Long id, String sku, String name, BigDecimal price, String currency){}
 
     private final RestClient productRestClient;
 

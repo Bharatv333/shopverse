@@ -8,6 +8,11 @@ spring:
     import: optional:configserver:http://localhost:8888   # ask the config server for the rest
   flyway:
     clean-disabled: true
+  kafka:
+    bootstrap-servers: localhost:9092        # where Kafka runs (Docker)
+    consumer:
+      group-id: payment-service                # all order-service instances share the work in this group
+      auto-offset-reset: earliest            # a brand-new group starts from the oldest message, so nothing is missed
   jpa:
     open-in-view: false
     hibernate:
@@ -28,3 +33,7 @@ management:
 info:
   service: payment-service
   owns: payments, refunds, processed_webhook_events
+
+shop:
+  payment:
+    max-amount: 100000   # FAKE payment rule for learning: anything above ₹1,00,000 is "declined"

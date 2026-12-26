@@ -15,6 +15,7 @@ services:    #every container this file runs; we only have one so far
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]      #command run inside the container
       interval: 10s     #run the check every 10 seconds
       retries: 5      #5 failures in a row means "unhealthy"
+
   redis:      # in-memory store; the gateway keeps its rate-limit counters here
     image: redis:7.4
     container_name: shopverse-redis
@@ -24,6 +25,12 @@ services:    #every container this file runs; we only have one so far
       test: ["CMD", "redis-cli", "ping"]      # answers PONG when ready
       interval: 10s
       retries: 5
+
+  kafka:      # the message broker for events between services (Lesson 15). KRaft mode: no ZooKeeper needed
+    image: apache/kafka:4.1.1
+    container_name: shopverse-kafka
+    ports:
+      - "9092:9092"     # services on your laptop connect to localhost:9092
 
 volumes:
   mysql-data:     #declares the named volume used above

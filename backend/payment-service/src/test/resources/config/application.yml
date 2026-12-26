@@ -1,0 +1,8 @@
+# Only on the TEST classpath (see Lesson 12).
+spring:
+  cloud:
+    config:
+      enabled: false
+eureka:
+  client:
+    enabled: false      # so in tests product-service and inventory-service can't be found: perfect for testing failures

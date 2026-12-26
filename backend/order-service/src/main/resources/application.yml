@@ -8,6 +8,11 @@ spring:
     import: optional:configserver:http://localhost:8888   # ask the config server for the rest
   flyway:
     clean-disabled: true
+  kafka:
+    bootstrap-servers: localhost:9092        # where Kafka runs (Docker)
+    consumer:
+      group-id: order-service                # all order-service instances share the work in this group
+      auto-offset-reset: earliest            # a brand-new group starts from the oldest message, so nothing is missed
   jpa:
     open-in-view: false
     hibernate:
